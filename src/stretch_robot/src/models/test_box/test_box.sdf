@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<!-- Test-Hindernis: 0,4 m breit, 0,4 m tief, 0,6 m hoch.
+     Höhe mind. ca. 0,25 m, sonst sieht der Nahfeld-Scan es nicht (Scheibe ab ca. 21 cm über Boden). -->
+<sdf version="1.8">
+  <model name="test_box">
+    <static>true</static>  <!-- fest: wird nicht weggeschoben, falls der Roboter es streift -->
+    <link name="link">
+      <!-- Box-Mittelpunkt auf halber Höhe, damit das Modell mit pose z=0 genau auf dem Boden steht -->
+      <pose>0 0 0.3 0 0 0</pose>
+      <collision name="collision">   <!-- das, was Lidar und Physik "spüren" -->
+        <geometry>
+          <box><size>0.4 0.4 0.6</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">         <!-- das, was man sieht (Kamera, Gazebo-Fenster) -->
+        <geometry>
+          <box><size>0.4 0.4 0.6</size></box>
+        </geometry>
+        <material>
+          <ambient>0.9 0.4 0.0 1</ambient>
+          <diffuse>0.9 0.4 0.0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,552 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="industrial-warehouse">
+
+    <gravity>0 0 -9.8</gravity>
+    <physics default="0" name="default_physics" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>100</real_time_update_rate>
+    </physics>
+
+  <!--Für Sensoren-->
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"></plugin>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <model name="aws_robomaker_warehouse_WallB_01_001">
+      <include>
+        <uri>package://stretch_robot/models/walls/4</uri>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_GroundB_01_001">
+      <include>
+        <uri>package://stretch_robot/models/ground/4</uri>
+      </include>
+      <pose>0.0 0.0 -0.090092 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_Lamp_01_005">
+      <include>
+        <uri>package://stretch_robot/models/lamp/4</uri>
+      </include>
+      <pose>0 0 -4 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_Bucket_01_020">
+      <include>
+        <uri>package://stretch_robot/models/bucket/3</uri>
+      </include>
+      <pose>0.433449 9.631706 0 0 0 -1.563161</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_Bucket_01_021">
+      <include>
+        <uri>package://stretch_robot/models/bucket/3</uri>
+      </include>
+      <pose>-1.8321 -6.3752 0 0 0 -1.563161</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_Bucket_01_022">
+      <include>
+        <uri>package://stretch_robot/models/bucket/3</uri>
+      </include>
+      <pose>0.433449 8.59 0 0 0 -1.563161</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_ClutteringA_01_016'>
+      <include>
+        <uri>package://stretch_robot/models/clutteringa/4</uri>
+      </include>
+      <pose>5.708138 8.616844 -0.017477 0 0 0</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_ClutteringA_01_017'>
+      <include>
+        <uri>package://stretch_robot/models/clutteringa/4</uri>
+      </include>
+      <pose>3.408638 8.616844 -0.017477 0 0 0</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_ClutteringA_01_018'>
+      <include>
+        <uri>package://stretch_robot/models/clutteringa/4</uri>
+      </include>
+      <pose>-1.491287 5.222435 -0.017477 0 0 -1.583185</pose>
+    </model>
+
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_027">
+      <include>
+        <uri>package://stretch_robot/models/clutteringc/4</uri>
+      </include>
+      <pose>3.324959 3.822449 -0.012064 0 0 1.563871</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_028">
+      <include>
+        <uri>package://stretch_robot/models/clutteringc/4</uri>
+      </include>
+      <pose>5.54171 3.816475 -0.015663 0 0 -1.583191</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_029">
+      <include>
+        <uri>package://stretch_robot/models/clutteringc/4</uri>
+      </include>
+      <pose>5.384239 6.137154 0 0 0 3.150000</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_030">
+      <include>
+        <uri>package://stretch_robot/models/clutteringc/4</uri>
+      </include>
+      <pose>3.236 6.137154 0 0 0 3.150000</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_031">
+      <include>
+        <uri>package://stretch_robot/models/clutteringc/4</uri>
+      </include>
+      <pose>-1.573677 2.301994 -0.015663 0 0 -3.133191</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_032">
+      <include>
+        <uri>package://stretch_robot/models/clutteringc/4</uri>
+      </include>
+      <pose>-1.2196 9.407 -0.015663 0 0 1.563871</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_ClutteringD_01_005'>
+      <include>
+        <uri>package://stretch_robot/models/clutteringd/4</uri>
+      </include>
+      <pose>-1.634682 -7.811813 -0.319559 0 0 0</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_TrashCanC_01_002'>
+      <include>
+        <uri>package://stretch_robot/models/trashcanc/4</uri>
+      </include>
+      <pose>-1.592441 7.715420 0 0 0 0</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_EmptyShelf_1'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>3.8 -0.5 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+
+     <model name='aws_robomaker_warehouse_EmptyShelf_2'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>3.8 -4.3 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+
+     <model name='aws_robomaker_warehouse_EmptyShelf_3'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>3.8 -8.1 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+
+     <model name='aws_robomaker_warehouse_EmptyShelf_4'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>-5.8 -8.1 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+
+     <model name='aws_robomaker_warehouse_EmptyShelf_5'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>-5.8 -4.3 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+
+    <model name='aws_robomaker_warehouse_EmptyShelf_6'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>-5.8 -0.5 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+
+    <model name='aws_robomaker_warehouse_EmptyShelf_7'>
+      <include>
+        <uri>
+          package://stretch_robot/models/empty_shelf/1
+        </uri>
+      </include>
+      <pose>-5.8 3.3 0 0 0 1.5708</pose>
+      <static>true</static>
+    </model>
+    <model name= 'aws_robomaker_warehouse_line_floor'>
+      <include>
+        <uri>package://stretch_robot/models/line_floor/line_floor.sdf</uri>
+        <pose>1.75 -3.6 0.05 0 0 1.5708</pose>
+      </include>
+    </model>
+
+    <model name= 'aws_robomaker_warehouse_start_line'>
+      <include>
+        <uri>package://stretch_robot/models/start_line/start_line.sdf</uri>
+        <pose>4.0 2.2 0.05 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name= 'aws_robomaker_warehouse_line_floor_2'>
+      <include>
+        <uri>package://stretch_robot/models/line_floor_2/line_floor_2.sdf</uri>
+        <pose>-3.75 0 0.05 0 0 1.5708</pose>
+      </include>
+    </model>
+
+    <model name= 'aws_robomaker_warehouse_line_floor_small'>
+      <include>
+        <uri>package://stretch_robot/models/line_floor_small/line_floor_small.sdf</uri>
+        <pose>-1 -9.4 0.05 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_1'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 1 1 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_2'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 0.5 1 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_3'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -0.5 1 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_4'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -1 1 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_5'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -1.5 1 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_6'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -3 1.45 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_7'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -3.5 1.45 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_8'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -4.5 1.45 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_9'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -5 1.45 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_10'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -5.5 1.45 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_11'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -6.7 1.9 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_12'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -7.2 1.9 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_13'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -8 1.9 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_14'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -8.5 1.9 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_15'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -9 1.9 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_16'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -6.7 0.55 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_17'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -7.2 0.55 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_18'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -8 0.55 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_19'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -8.5 0.55 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name='aws_robomaker_warehouse_parcel_20'>
+      <include>
+        <uri>package://stretch_robot/models/parcel/parcel.sdf</uri>
+        <pose> 3.8 -9 0.55 0 0 0 </pose>
+        <static>true</static>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_1">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 1 1 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_2">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose> 3.64 0.5 1 0 0 0 </pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_3">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose> 3.64 -0.5 1 0 0 0 </pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_4">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -1 1 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_5">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -1.5 1 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_6">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -3 1.45 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_7">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -3.5 1.45 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_8">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -4.5 1.45 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_9">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -5 1.45 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_10">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -5.5 1.45 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_11">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -6.7 1.9 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_12">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -7.2 1.9 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_13">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -8 1.9 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_14">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -8.5 1.9 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_15">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -9 1.9 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_16">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -6.7 0.55 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_17">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -7.2 0.55 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_18">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -8 0.55 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_19">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -8.5 0.55 0 0 0</pose>
+      </include>
+    </model>
+
+    <model name="aws_robomaker_warehouse_apriltag_20">
+      <include>
+      <uri>package://stretch_robot/models/apriltag</uri>
+      <pose>3.64 -9 0.55 0 0 0</pose>
+      </include>
+    </model>
+
+    <light name="Warehouse_CeilingLight_003" type="point">
+      <pose>0 0 8.5 0 0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>80</range>
+        <constant>0.3</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+      <direction>0.1 0.1 -1</direction>
+    </light>
+
+  </world>
+</sdf>

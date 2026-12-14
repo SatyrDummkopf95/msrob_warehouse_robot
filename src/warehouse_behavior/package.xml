@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>warehouse_behavior</name>
+  <version>0.0.0</version>
+  <description>TODO: Package description</description>
+  <maintainer email="lucaschmid27@todo.todo">lucaschmid27</maintainer>
+  <license>TODO: License declaration</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <!-- Alle weiteren Pakete, die unsere Nodes importieren (damit 'rosdep install' alles installiert) -->
+  <exec_depend>tf2_ros_py</exec_depend>            <!-- Python-Teil von tf2_ros (line_follower) -->
+  <exec_depend>control_msgs</exec_depend>          <!-- FollowJointTrajectory (warehouse_manager, Kamera) -->
+  <exec_depend>trajectory_msgs</exec_depend>       <!-- JointTrajectoryPoint (warehouse_manager) -->
+  <exec_depend>builtin_interfaces</exec_depend>    <!-- Duration (warehouse_manager) -->
+  <exec_depend>python3-opencv</exec_depend>        <!-- cv2 inkl. ArUco (line_follower, aruco_detector) -->
+  <exec_depend>python3-numpy</exec_depend>         <!-- numpy (line_follower) -->
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

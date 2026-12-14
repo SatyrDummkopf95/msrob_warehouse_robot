@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<!-- Rotes Rechteck, liegt AUF der schwarzen Linie (etwas höher als die Linie, damit es sichtbar ist).
+     0,3 m lang (in Fahrtrichtung) und 0,3 m breit. Kein collision -> der Roboter fährt einfach drüber. -->
+<sdf version="1.8">
+  <model name="basis_marker">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <box><size>0.3 0.3 0.001</size></box>
+        </geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,97 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_base_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    camera_pan_controller:
+      type: "joint_trajectory_controller/JointTrajectoryController"
+
+    camera_tilt_controller:
+      type: "joint_trajectory_controller/JointTrajectoryController"
+
+diff_drive_base_controller:
+  ros__parameters:
+    left_wheel_names:
+      - front_left_wheel_joint
+      - back_left_wheel_joint
+
+    right_wheel_names:
+      - front_right_wheel_joint
+      - back_right_wheel_joint
+
+    wheel_radius: 0.11
+    wheel_separation: 0.452
+
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+
+    position_feedback: true
+    open_loop: false
+    enable_odom_tf: true
+
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 1.0
+    linear.x.min_velocity: -1.0
+
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 1.0
+    angular.z.min_velocity: -1.0
+
+    cmd_vel_timeout: 1.5
+    publish_rate: 50.0
+
+    use_stamped_vel: true
+
+camera_pan_controller:
+  ros__parameters:
+    joints:
+      - top_ptz_camera_pan_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    action_monitor_rate: 20.0
+
+    allow_partial_joints_goal: false
+    interpolate_from_desired_state: true
+
+    constraints:
+          stopped_velocity_tolerance: 0.01
+          goal_time: 0.0
+          top_ptz_camera_pan_joint:
+            trajectory: 1.0
+            goal: 0.03
+
+camera_tilt_controller:
+  ros__parameters:
+    joints:
+      - top_ptz_camera_tilt_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    action_monitor_rate: 20.0
+
+    allow_partial_joints_goal: false
+    interpolate_from_desired_state: true
+
+    constraints:
+          stopped_velocity_tolerance: 0.01
+          goal_time: 0.0
+          top_ptz_camera_tilt_joint:
+            trajectory: 1.0
+            goal: 0.03

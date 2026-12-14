@@ -1,0 +1,6 @@
+[submodule "src/robotnik_description"]
+	path = src/robotnik_description
+	url = https://github.com/RobotnikAutomation/robotnik_description.git
+[submodule "src/robotnik_sensors"]
+	path = src/robotnik_sensors
+	url = https://github.com/RobotnikAutomation/robotnik_sensors.git

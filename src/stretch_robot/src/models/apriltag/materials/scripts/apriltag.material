@@ -1,0 +1,14 @@
+material AprilTag/Tag41_12_00000
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture tag41_12_00000.png
+        filtering point point none
+      }
+    }
+  }
+}
